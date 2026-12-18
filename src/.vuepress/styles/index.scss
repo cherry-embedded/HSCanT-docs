@@ -1,1 +1,313 @@
-// place your custom styles here
+// Software page: prominent platform entry cards.
+.hscant-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.75rem;
+
+  @media (max-width: 719px) {
+    grid-template-columns: 1fr;
+  }
+
+  .vp-card {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(9, 109, 217, 0.22);
+    border-radius: 0.9rem;
+    background: linear-gradient(135deg, rgba(9, 109, 217, 0.08), rgba(22, 163, 138, 0.06));
+    box-shadow: 0 6px 20px rgba(9, 109, 217, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--vp-c-accent);
+      box-shadow: 0 10px 26px rgba(9, 109, 217, 0.18);
+    }
+
+    .vp-card-title {
+      color: var(--vp-c-accent);
+      font-size: 1.05rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .vp-card-content {
+      min-width: 0;
+    }
+
+    .vp-card-desc {
+      color: var(--vp-c-text);
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+  }
+
+  [data-theme="dark"] & .vp-card {
+    border-color: rgba(100, 170, 255, 0.25);
+    background: linear-gradient(135deg, rgba(64, 150, 255, 0.14), rgba(34, 197, 160, 0.08));
+  }
+}
+
+// Sidebar: make active guide entries and group headers clearer.
+.vp-sidebar {
+  .vp-sidebar-header {
+    font-weight: 600;
+  }
+
+  .vp-sidebar-links > li > .vp-sidebar-link {
+    border-radius: 0.5rem;
+    transition: background 0.15s ease, color 0.15s ease;
+
+    &.route-link-active {
+      background: var(--vp-c-accent-soft, rgba(9, 109, 217, 0.12));
+      color: var(--vp-c-accent);
+      font-weight: 600;
+    }
+
+    &.external-link::after {
+      content: "↗";
+      margin-left: auto;
+      font-size: 0.8em;
+      opacity: 0.55;
+    }
+  }
+
+  .vp-sidebar-header.clickable.exact {
+    margin-bottom: 0.45rem;
+    padding-block: 0.4rem;
+    border-radius: 0.55rem;
+    background: linear-gradient(135deg, rgba(9, 109, 217, 0.12), rgba(22, 163, 138, 0.1));
+    box-shadow: inset 0 0 0 1px rgba(9, 109, 217, 0.18);
+    color: var(--vp-c-accent);
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      background: linear-gradient(135deg, rgba(9, 109, 217, 0.2), rgba(22, 163, 138, 0.16));
+    }
+
+    .vp-sidebar-title {
+      color: inherit;
+      font-weight: 700;
+    }
+
+    &.active {
+      background: var(--vp-c-accent-bg);
+      color: var(--vp-c-white);
+      box-shadow: 0 4px 14px rgba(9, 109, 217, 0.22);
+    }
+  }
+
+  .vp-sidebar-header.clickable.exact + ul.vp-sidebar-links {
+    margin: 0 0 0.55rem 0.55rem;
+    padding-left: 0.45rem;
+    border-left: 2px solid rgba(9, 109, 217, 0.16);
+
+    > li > .vp-sidebar-link {
+      border-radius: 0.4rem;
+      font-size: 0.93rem;
+
+      &:hover {
+        background: var(--vp-c-accent-soft, rgba(9, 109, 217, 0.12));
+        color: var(--vp-c-accent);
+      }
+    }
+  }
+}
+
+// Navbar: place navigation links right after the brand and emphasize the active item.
+.vp-navbar {
+  .vp-brand .vp-site-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--vp-c-accent);
+  }
+
+  .vp-nav-links {
+    font-size: 1rem;
+  }
+
+  .vp-nav-item {
+    margin: 0 0.2rem;
+
+    > .auto-link {
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: color 0.2s ease, background-color 0.2s ease;
+
+      &::before {
+        content: none;
+      }
+
+      &:hover {
+        color: var(--vp-c-accent);
+        background: var(--vp-c-accent-soft, rgba(9, 109, 217, 0.12));
+      }
+
+      &.route-link-active,
+      &.route-link-active:hover {
+        color: var(--vp-c-white);
+        background: var(--vp-c-accent-bg);
+      }
+    }
+  }
+
+  @media (min-width: 720px) {
+    .vp-navbar-start {
+      flex: 0 0 auto;
+    }
+
+    .vp-navbar-center {
+      flex: 0 0 auto;
+      justify-content: flex-start;
+      margin-inline-start: 1.25rem;
+    }
+
+    .vp-navbar-end {
+      flex: 1 1 auto;
+    }
+  }
+}
+
+// Homepage hero: bold gradient banner, larger typography and prominent actions.
+.vp-hero-info-wrapper {
+  min-height: 25rem;
+  padding-block: 2rem;
+  background:
+    radial-gradient(60% 100% at 8% 0%, rgba(9, 109, 217, 0.2) 0%, transparent 60%),
+    radial-gradient(55% 90% at 95% 15%, rgba(22, 163, 138, 0.22) 0%, transparent 60%),
+    linear-gradient(135deg, #f4f9ff 0%, #eefaf5 100%);
+
+  [data-theme="dark"] & {
+    background:
+      radial-gradient(60% 100% at 8% 0%, rgba(64, 150, 255, 0.22) 0%, transparent 60%),
+      radial-gradient(55% 90% at 95% 15%, rgba(34, 197, 160, 0.16) 0%, transparent 60%),
+      linear-gradient(135deg, #0f172a 0%, #0d1f1b 100%);
+  }
+}
+
+.vp-hero-info {
+  justify-content: center;
+}
+
+.vp-hero-infos {
+  max-width: 56rem;
+  margin: 0 auto;
+  text-align: center;
+
+  &::before {
+    content: "4 路独立 CAN FD · 最高 8 Mbps · 开源硬件";
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+    background: var(--vp-c-accent-soft, rgba(9, 109, 217, 0.12));
+    color: var(--vp-c-accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+}
+
+.vp-hero-title {
+  margin: 0;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+#main-description {
+  max-width: 46rem;
+  margin: 1.1rem auto 0;
+  color: var(--vp-c-text);
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.vp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.9rem;
+}
+
+.vp-hero-action {
+  margin: 0;
+  padding: 0.7em 1.8em;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+
+  &.primary {
+    box-shadow: 0 10px 24px rgba(9, 109, 217, 0.3);
+  }
+}
+
+// Feature highlights as cards.
+.vp-highlight-wrapper {
+  padding-block: 2.5rem 1rem;
+
+  .vp-highlight {
+    display: block;
+    padding-inline: 2rem;
+  }
+
+  .vp-highlight-info {
+    width: 100%;
+    text-align: center;
+  }
+
+  .vp-highlight-header {
+    margin-bottom: 2rem;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+  }
+
+  .vp-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  .vp-highlight-item-wrapper {
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.9rem;
+    background: var(--vp-c-bg-alt);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    list-style: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(9, 109, 217, 0.14);
+    }
+
+    .vp-highlight-item {
+      display: block;
+      list-style: none;
+    }
+  }
+
+  .vp-highlight-title {
+    margin-bottom: 0.35rem;
+    color: var(--vp-c-accent);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .vp-highlight-details {
+    margin: 0;
+    color: var(--vp-c-text-mute);
+    line-height: 1.6;
+  }
+}
