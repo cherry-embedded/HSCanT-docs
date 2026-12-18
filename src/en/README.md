@@ -5,7 +5,7 @@ title: HSCanT
 heroText: HSCanT
 tagline: HSCanT is a USB to 4-channel CAN FD adapter based on the HPM5321 chip.
 actions:
-  - text: Software
+  - text: Software Guide
     icon: lightbulb
     link: ./software/
     type: primary
