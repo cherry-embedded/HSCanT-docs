@@ -1,7 +1,7 @@
 import { hopeTheme } from "vuepress-theme-hope";
 
-import { zhNavbar } from "./navbar/index.js";
-import { zhSidebar } from "./sidebar/index.js";
+import { enNavbar, zhNavbar } from "./navbar/index.js";
+import { enSidebar, zhSidebar } from "./sidebar/index.js";
 
 export default hopeTheme({
   hostname: "https://hscant.cherry-embedded.org",
@@ -31,6 +31,11 @@ export default hopeTheme({
       // sidebar
       sidebar: zhSidebar,
 
+      navbarLocales: {
+        langName: "简体中文",
+        selectLangAriaLabel: "选择语言",
+      },
+
       footer: "HSCanT 文档 · CC BY-NC-SA 4.0",
 
       displayFooter: true,
@@ -38,6 +43,27 @@ export default hopeTheme({
       // page meta
       metaLocales: {
         editLink: "在 GitHub 上编辑此页",
+      },
+    },
+    "/en/": {
+      // navbar
+      navbar: enNavbar,
+
+      // sidebar
+      sidebar: enSidebar,
+
+      navbarLocales: {
+        langName: "English",
+        selectLangAriaLabel: "Select language",
+      },
+
+      footer: "HSCanT Docs · CC BY-NC-SA 4.0",
+
+      displayFooter: true,
+
+      // page meta
+      metaLocales: {
+        editLink: "Edit this page on GitHub",
       },
     },
   },
@@ -85,6 +111,8 @@ export default hopeTheme({
     //   category: "Announcements",
     //   categoryId: "DIC_kwDOG_Pt2M4COD69",
     // },
+
+    redirect: false,
 
     components: {
       components: ["Badge", "VPCard"],

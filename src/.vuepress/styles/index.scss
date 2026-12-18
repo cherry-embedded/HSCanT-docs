@@ -214,6 +214,10 @@
   }
 }
 
+html[lang^="en"] .vp-hero-infos::before {
+  content: "4× CAN FD · Up to 8 Mbps · Open Hardware";
+}
+
 .vp-hero-title {
   margin: 0;
   font-size: clamp(2.8rem, 6vw, 4.5rem);
@@ -310,4 +314,78 @@
     color: var(--vp-c-text-mute);
     line-height: 1.6;
   }
+}
+
+// Navbar: prominent language switch button (theme-hope language dropdown).
+.vp-navbar {
+  .vp-nav-item > .vp-dropdown-wrapper {
+    .vp-dropdown-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      height: 2.1rem;
+      padding: 0 0.8rem;
+      border: 1px solid rgba(9, 109, 217, 0.25);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #096dd9, #159a8c);
+      box-shadow: 0 4px 14px rgba(9, 109, 217, 0.28);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+
+      .vp-icon {
+        order: 1;
+        width: 1rem;
+        height: 1rem;
+        margin-inline-end: 0;
+        color: inherit;
+      }
+
+      .arrow {
+        order: 3;
+        margin-inline-start: 0.05rem;
+        color: inherit;
+      }
+
+      &::after {
+        order: 2;
+        content: "EN";
+        font-weight: 800;
+      }
+
+      &::before {
+        content: none;
+      }
+
+      &:hover {
+        border-color: rgba(9, 109, 217, 0.4);
+        filter: brightness(1.07);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(9, 109, 217, 0.36);
+      }
+    }
+
+    .vp-dropdown {
+      margin-top: 0.3rem;
+      padding: 0.35rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 12px 30px rgba(9, 109, 217, 0.2);
+
+      .auto-link {
+        padding: 0.35rem 0.6rem;
+        border-radius: 0.45rem;
+        font-weight: 600;
+
+        &:hover {
+          background: var(--vp-c-accent-soft, rgba(9, 109, 217, 0.12));
+        }
+      }
+    }
+  }
+}
+
+html[lang^="en"] .vp-navbar .vp-nav-item > .vp-dropdown-wrapper .vp-dropdown-title::after {
+  content: "中文";
 }
