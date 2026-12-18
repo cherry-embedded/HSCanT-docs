@@ -1,4 +1,4 @@
 User-agent:*
 Disallow:
 
-Sitemap: https://github.com/cherry-embedded/CherryDAP/sitemap.xml
+Sitemap: https://hscant.cherry-embedded.org/sitemap.xml
