@@ -1,10 +1,10 @@
 import { hopeTheme } from "vuepress-theme-hope";
 
-import { enNavbar, zhNavbar } from "./navbar/index.js";
-import { enSidebar, zhSidebar } from "./sidebar/index.js";
+import { zhNavbar } from "./navbar/index.js";
+import { zhSidebar } from "./sidebar/index.js";
 
 export default hopeTheme({
-  hostname: "https://github.com/cherry-embedded/CherryDAP",
+  hostname: "https://hscant.cherry-embedded.org",
 
   author: {
     name: "cherry-embedded",
@@ -15,27 +15,12 @@ export default hopeTheme({
 
   // logo: "https://theme-hope-assets.vuejs.press/logo.svg",
 
-  repo: "cherry-embedded/CherryDAP",
+  repo: "RCSN/HSCanT-docs",
 
   docsDir: "src",
+  docsBranch: "master",
 
   locales: {
-    "/en/": {
-      // navbar
-      navbar: enNavbar,
-
-      // sidebar
-      sidebar: enSidebar,
-
-      footer: "Default footer",
-
-      displayFooter: true,
-
-      metaLocales: {
-        editLink: "Edit this page on GitHub",
-      },
-    },
-
     /**
      * Chinese locale config
      */
@@ -46,7 +31,7 @@ export default hopeTheme({
       // sidebar
       sidebar: zhSidebar,
 
-      footer: "默认页脚",
+      footer: "HSCanT 文档 · CC BY-NC-SA 4.0",
 
       displayFooter: true,
 
