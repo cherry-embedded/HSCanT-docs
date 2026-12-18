@@ -5,7 +5,7 @@ title: HSCanT
 heroText: HSCanT
 tagline: HSCanT 是一款 USB 转 4 路 CAN FD 工具，基于 HPM5321 芯片设计。
 actions:
-  - text: 配套软件
+  - text: 软件说明
     icon: lightbulb
     link: ./software/
     type: primary

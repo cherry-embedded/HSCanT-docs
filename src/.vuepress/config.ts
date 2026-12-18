@@ -11,6 +11,11 @@ export default defineUserConfig({
       title: "HSCanT",
       description: "HSCanT USB 转 4 路 CAN FD 工具文档",
     },
+    "/en/": {
+      lang: "en-US",
+      title: "HSCanT",
+      description: "HSCanT USB to 4-channel CAN FD adapter documentation",
+    },
   },
 
   theme,
