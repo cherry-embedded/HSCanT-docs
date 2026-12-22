@@ -29,6 +29,11 @@ export const zhSidebar = sidebar({
           link: "/software/Ecubus_Pro_basic_usage_guide/",
         },
         {
+          text: "Windows · 二次开发 SDK",
+          icon: "code",
+          link: "/software/Windows_SDK_guide/",
+        },
+        {
           text: "Linux · SocketCAN",
           icon: "server",
           link: "/software/Linux_SocketCAN_usage_guide/",

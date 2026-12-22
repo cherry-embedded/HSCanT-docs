@@ -168,6 +168,7 @@ python -B -m hscant_mcp
 
 - [MCP 服务源码仓库：RCSN/HSCanT-mcp](https://github.com/RCSN/HSCanT-mcp)
 - [配套软件](/software/)
+- [Windows 二次开发指南](/software/Windows_SDK_guide/)
 - [自研上位机接入 CAN FD 多帧合包](/software/USB_batch_guide/)
 - [Linux SocketCAN 使用指南](/software/Linux_SocketCAN_usage_guide/)
 - [SLCAN 模式使用说明](/software/SLCAN_usage_guide/)

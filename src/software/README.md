@@ -21,7 +21,7 @@ title: 配套软件
 
 | 模式 | USB 枚举（Windows 下观察） | 适用场景 |
 |---|---|---|
-| **gs_usb / 4 路 WinUSB**（Windows 推荐） | 4 个独立接口（MI_00 ~ MI_03），每个通道一对独立 Bulk IN/OUT 端点；设备管理器出现 4 个 WinUSB 设备，名称为 `HScanT GS can0` ~ `HScanT GS can3` | Windows 下的 Candle / gs_usb 上位机（如 ECUbus-Pro），以及**自己编写的脚本 / 程序**（直接按 gs_usb 协议经 WinUSB 访问 4 个接口）；每路独立端点，四路并发更友好 |
+| **gs_usb / 4 路 WinUSB**（Windows 推荐） | 4 个独立接口（MI_00 ~ MI_03），每个通道一对独立 Bulk IN/OUT 端点；设备管理器出现 4 个 WinUSB 设备，名称为 `HScanT GS can0` ~ `HScanT GS can3` | Windows 下的 Candle / gs_usb 上位机（如 ECUbus-Pro），以及**自己编写的脚本 / 程序**（按 gs_usb 协议经 WinUSB 访问，可使用 HScanT Windows SDK）；每路独立端点，四路并发更友好 |
 | **gs_usb / 单接口 Linux**（Linux 推荐） | 仅 1 个接口（MI_00），4 路通道复用同一对 Bulk IN/OUT 端点，帧内携带通道号；设备向驱动报告 4 个通道 | Linux 内核 `gs_usb` 驱动 + SocketCAN（认作 `can0` ~ `can3`），配合 `ip link`、`can-utils` 以及**自己编写的 SocketCAN 脚本 / 程序**使用 |
 | **SLCAN** | USB CDC-ACM，枚举为 4 个虚拟串口（Windows 为 COMx，Linux 为 `/dev/ttyACMx`） | 支持 SLCAN 协议的串口上位机/工具，以及**自己编写的串口脚本 / 程序**（按 SLCAN ASCII 协议通信） |
 
@@ -41,9 +41,13 @@ title: 配套软件
 
 除现成上位机外，HSCanT 的协议与 USB 接口公开、通用，也方便自己写脚本或程序接入（自动化测试、录制回放、产线工装等）：
 
-- **Windows（4 路 WinUSB 模式）**：可直接使用支持 gs_usb / Candle 协议的开源库（如 libusb / candle 相关 Python、C 库，或自行调用 WinUSB API）访问 4 个接口；接口为厂商自定义类，无需额外驱动，通过标准 gs_usb 控制请求设置波特率、启动模式、开关终端电阻，按 gs_usb 帧格式收发数据。
+- **Windows（4 路 WinUSB 模式）**：HScanT 通过 WinUSB 提供标准 gs_usb 协议，接口为厂商自定义类，Windows 10/11 会自动绑定系统 WinUSB 驱动，无需厂商驱动。4 路模式下每个 MI 接口对应一路 CAN 通道（CHx = MI_xx），控制请求的 `wValue` 为通道号、`wIndex` 为接口号。可直接使用 [HScanT Windows SDK](./Windows_SDK_guide/README.md)（Python / C 参考实现，位于 `HSCanT-mcp` 仓库 `sdk/` 目录），或参考 ECUbus-Pro 的 candle WinUSB 实现；通用 candle / gs_usb 开源库通常按“单接口、多通道”设计，使用前需确认其支持多接口枚举和“接口号 = 通道号”映射。`libusb` 仅提供 USB 传输层，仍需自行实现 gs_usb 控制请求与帧格式。
 - **Linux（单接口模式）**：直接使用标准 SocketCAN 接口（`can0` ~ `can3`），Python 可用 `python-can` 的 `socketcan` 接口，C 可直接用 SocketCAN 套接字；命令行可用 `cansend`、`candump`、`cangen` 等。
 - **SLCAN**：按 SLCAN ASCII 协议通过 4 个串口（COMx 或 `/dev/ttyACMx`）收发，Python 可用 `pyserial` + `python-can` 的 `slcan` 接口，或自行拼装字符串命令。
+
+### Windows 二次开发 SDK
+
+HScanT 在 `HSCanT-mcp` 仓库提供 Python 与 C 两个 Windows 参考 SDK，只包含主机侧 gs_usb 协议实现，不含固件源码。协议要点、示例与 API 说明见 [Windows 二次开发指南](./Windows_SDK_guide/README.md)。
 
 ### 自研 USB 上位机
 
