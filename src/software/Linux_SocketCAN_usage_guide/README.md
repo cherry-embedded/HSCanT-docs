@@ -6,7 +6,9 @@ title: HSCanT 在 Linux 下的 SocketCAN 使用指南
 
 HSCanT 的 **gs_usb（Linux 单接口）模式** 通过 Linux 内核自带的 `gs_usb` 驱动工作：设备只枚举为一个 USB 接口，同时向系统创建 `can0` ~ `can3` 四个 SocketCAN 网络接口，可直接使用标准 Linux CAN 工具链（`iproute2`、`can-utils` 等）收发 CAN / CAN FD 报文。
 
-> 该模式对应开机自检 RGB 灯为**绿色**；可通过双击按键切换到该模式（详见 [配套软件](/software/#协议模式说明)）。
+> 双击按键可切换到 gs_usb 单接口模式（详见 [配套软件](/software/#协议模式说明)）。
+
+使用 SocketCAN 时无需开启多帧合包。v1.0.9 的[多帧合包扩展](/software/USB_batch_guide/)仅供直接访问 USB 的上位机使用，原生 gs_usb 驱动仍按单帧发送。
 
 ## 二、内核要求
 

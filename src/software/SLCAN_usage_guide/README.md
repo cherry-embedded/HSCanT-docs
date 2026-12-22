@@ -6,7 +6,7 @@ title: HSCanT SLCAN 模式使用说明
 
 SLCAN 模式是 HSCanT 支持的三种协议模式之一：设备以 USB CDC-ACM 方式枚举为 **4 个虚拟串口**（Windows 为 COMx，Linux 为 `/dev/ttyACMx`），每个串口对应一路 CAN 通道（ch0 ~ ch3），使用 ASCII 文本协议收发 CAN / CAN FD 帧。
 
-> 该模式对应开机自检 RGB 灯为**蓝色**；默认首次上电或配置区为空时也进入 SLCAN 模式，可通过双击按键切换到其它模式（详见 [配套软件](/software/#协议模式说明)）。
+> 首次上电或配置区为空时默认进入 SLCAN 模式，可通过双击按键切换到其它模式（详见 [配套软件](/software/#协议模式说明)）。
 
 ## 二、串口连接
 

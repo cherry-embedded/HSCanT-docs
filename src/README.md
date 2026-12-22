@@ -36,5 +36,5 @@ highlights:
 
 - 购买渠道：[购买渠道](./buy/)
 - 开源硬件：[cherry-embedded/HSCanT-hardware](https://github.com/cherry-embedded/HSCanT-hardware)
-- 配套软件与固件：[配套软件](./software/)
+- 配套软件与固件：[配套软件](./software/) · [固件下载与升级](/software/#固件更新)
 - 常见问题：[常见问题 FAQ](./faq/)

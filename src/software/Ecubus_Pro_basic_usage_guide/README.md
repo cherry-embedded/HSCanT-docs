@@ -5,7 +5,7 @@ title: EcuBus-Pro四路CANFD设备HSCanT基本使用指南
 ## 一、前言
 
 本文主要针对如何使用四路CANFD的HSCanT设备在EcuBus-Pro上位机软件的一些基础使用，方便用户快速使用起来。
-开始前请确认 HSCanT 处于 **gs_usb（4 路 WinUSB）模式**：开机自检 RGB 灯闪**黄色**，Windows 设备管理器“通用串行总线设备”中出现 4 个 WinUSB 设备 `HScanT GS can0` ~ `HScanT GS can3`。若只出现 1 个设备或无法识别，请双击 HSCanT 按键切换模式（各模式说明见 [配套软件](/software/#协议模式说明)）。
+开始前请确认 HSCanT 处于 **gs_usb（4 路 WinUSB）模式**：Windows 设备管理器“通用串行总线设备”中出现 4 个 WinUSB 设备 `HScanT GS can0` ~ `HScanT GS can3`。若只出现 1 个设备或无法识别，请双击 HSCanT 按键切换模式（各模式说明见 [配套软件](/software/#协议模式说明)）。
 对于EcuBus-Pro相关介绍可以查看以下链接：
 
 https://app.whyengineer.com/zh/docs/um/can/can.html

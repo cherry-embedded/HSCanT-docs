@@ -34,6 +34,10 @@ export const zhSidebar = sidebar({
           link: "/software/Linux_SocketCAN_usage_guide/",
         },
         {
+          text: "USB · CAN FD 多帧合包",
+          link: "/software/USB_batch_guide/",
+        },
+        {
           text: "SLCAN · 串口模式",
           icon: "terminal",
           link: "/software/SLCAN_usage_guide/",
