@@ -62,11 +62,15 @@ SLCAN 模式下设备枚举为 4 个虚拟串口（Windows 为 COMx，Linux 为 
 
 可以。HScanT 提供本地 MCP 服务（stdio），支持 MCP 的 AI 助手或客户端可以自动识别设备当前 USB 模式并选择后端，完成设备枚举、通道开关、经典 CAN / CAN FD 收发、统计查询和 120Ω 终端电阻控制。发送帧功能默认关闭，需要在启动 MCP 服务时显式开启；v0.2.0 起还提供 `get_capabilities` 与 `send_frames`，在 gs_usb 单接口模式 + v1.0.9 固件下可合并发送 CAN FD BRS 报文。当前固件不支持通过 MCP 远程切换协议模式，切换模式仍需双击按键。完整使用说明见 [MCP 服务使用指南](/software/MCP_usage_guide/README.md)，源码见独立仓库 [RCSN/HSCanT-mcp](https://github.com/RCSN/HSCanT-mcp)。
 
+## Windows 下如何做二次开发？
+
+HScanT 在 Windows 下通过 WinUSB 提供标准 gs_usb 协议，4 路 WinUSB 模式与单接口模式都适用。`HSCanT-mcp` 仓库的 `sdk/` 目录提供 Python 与 C 两个参考 SDK（只含主机侧协议实现，不含固件源码），支持设备枚举、通道配置、经典 CAN / CAN FD 收发、终端电阻控制和单接口多帧合包。协议要点、示例与 API 说明见 [Windows 二次开发指南](/software/Windows_SDK_guide/)。使用通用 candle / gs_usb 库时需注意 HScanT 4 路模式是“4 个接口、每接口 1 通道”，并非单接口多通道。
+
 ## 设备支持哪些上位机？
 
 HSCanT 支持 gs_usb（candle）与 SLCAN 两种协议、三种 USB 模式：
 
-- Windows：推荐 gs_usb（4 路 WinUSB）模式，可使用 ECUbus-Pro 等支持 Candle / gs_usb 设备的上位机，4 个通道可独立使用；也可用自己编写的脚本 / 程序按 gs_usb 协议通过 WinUSB 访问。
+- Windows：推荐 gs_usb（4 路 WinUSB）模式，可使用 ECUbus-Pro 等支持 Candle / gs_usb 设备的上位机，4 个通道可独立使用；二次开发可使用 HScanT 提供的 Python / C SDK（`HSCanT-mcp` 仓库 `sdk/` 目录），详见 [Windows 二次开发指南](/software/Windows_SDK_guide/)。
 - Linux：推荐 gs_usb（Linux 单接口）模式，配合内核 `gs_usb` 驱动创建 `can0` ~ `can3`，可使用 SocketCAN 工具（`ip link`、`can-utils` 等）或自己编写的 SocketCAN 脚本 / 程序。
 - SLCAN 模式：可使用支持 SLCAN 的串口上位机或工具（Windows 为 COMx，Linux 为 `/dev/ttyACMx`）。
 - AI 助手 / MCP 客户端：可使用本地 MCP 服务（Windows / Linux），自动识别设备当前模式并选择后端，详见 [MCP 服务使用指南](/software/MCP_usage_guide/README.md)（源码仓库 [RCSN/HSCanT-mcp](https://github.com/RCSN/HSCanT-mcp)）。
