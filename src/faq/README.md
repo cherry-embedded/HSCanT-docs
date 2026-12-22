@@ -5,27 +5,27 @@ title: 常见问题
 ## 设备连接后无法识别怎么办？
 
 - 确认使用可传输数据的 USB 线连接电脑，尝试更换 USB 接口。
-- 查看设备实际处于哪种协议模式（开机时 RGB 灯自检颜色可辅助判断）：
-  - **gs_usb 4 路 WinUSB 模式**（自检黄色）：Windows 设备管理器“通用串行总线设备”中应出现 4 个 WinUSB 设备，名称为 `HScanT GS can0` ~ `HScanT GS can3`。
-  - **gs_usb Linux 单接口模式**（自检绿色）：仅出现 1 个 WinUSB 设备（1 个接口），Linux 下由内核 `gs_usb` 驱动创建 `can0` ~ `can3`。
-  - **SLCAN 模式**（自检蓝色）：Windows 下出现 4 个串口（COMx），Linux 下出现 4 个 `/dev/ttyACMx`。
+- 根据系统识别的 USB 接口判断当前协议模式：
+  - **gs_usb 4 路 WinUSB 模式**：Windows 设备管理器“通用串行总线设备”中应出现 4 个 WinUSB 设备，名称为 `HScanT GS can0` ~ `HScanT GS can3`。
+  - **gs_usb Linux 单接口模式**：仅出现 1 个 WinUSB 设备（1 个接口），Linux 下由内核 `gs_usb` 驱动创建 `can0` ~ `can3`。
+  - **SLCAN 模式**：Windows 下出现 4 个串口（COMx），Linux 下出现 4 个 `/dev/ttyACMx`。
 - 双击按键可在三种模式间循环切换，切换后等待设备自动重新枚举。
 - 如仍无法识别，可长按按键进入升级模式，确认是否出现 `CHERRYUF2` 虚拟 U 盘，并重新烧录固件。
 
 ## Windows 下需要手动安装驱动吗？
 
-不需要。在 **gs_usb 4 路 WinUSB 模式**（开机自检闪黄色）下，HSCanT 通过 USB WCID / MS OS 描述符自动适配 WinUSB 驱动，插入后设备管理器“通用串行总线设备”中应直接出现 4 个设备 `HScanT GS can0` ~ `HScanT GS can3`（VID 0x1D50 / PID 0x606F）。
+不需要。在 **gs_usb 4 路 WinUSB 模式**下，HSCanT 通过 USB WCID / MS OS 描述符自动适配 WinUSB 驱动，插入后设备管理器“通用串行总线设备”中应直接出现 4 个设备 `HScanT GS can0` ~ `HScanT GS can3`（VID 0x1D50 / PID 0x606F）。
 
-如果出现未知设备或黄色感叹号，可按以下顺序排查：
+如果出现未知设备或设备警告图标，可按以下顺序排查：
 
-1. 确认当前模式：设备若处于 gs_usb Linux 单接口模式（自检绿色）只会出现 1 个 WinUSB 设备，双击按键切回 4 路 WinUSB 模式。
+1. 确认当前模式：设备若处于 gs_usb Linux 单接口模式只会出现 1 个 WinUSB 设备，双击按键切回 4 路 WinUSB 模式。
 2. 更换可传输数据的 USB 线和电脑 USB 口后重试。
 3. 在设备管理器卸载异常设备，再重新插拔让系统重新识别。
 4. 仍异常时可长按按键进入 UF2 模式，重新烧录固件。
 
 ## Linux 下如何使用 HSCanT？
 
-将设备设为 **gs_usb Linux 单接口模式**（开机自检闪绿色），使用内核自带 `gs_usb` 驱动，系统会出现 `can0` ~ `can3` 四个 SocketCAN 接口，可配合 `ip link` 与 `can-utils`（`candump`/`cansend` 等）使用。详细配置命令与注意事项见 [Linux SocketCAN 使用指南](/software/Linux_SocketCAN_usage_guide/README.md)。
+将设备设为 **gs_usb Linux 单接口模式**，使用内核自带 `gs_usb` 驱动，系统会出现 `can0` ~ `can3` 四个 SocketCAN 接口，可配合 `ip link` 与 `can-utils`（`candump`/`cansend` 等）使用。详细配置命令与注意事项见 [Linux SocketCAN 使用指南](/software/Linux_SocketCAN_usage_guide/README.md)。
 
 ## 无法发送或总线上没有 ACK？
 
@@ -40,7 +40,15 @@ title: 常见问题
 
 ## 如何升级固件？
 
-在 Windows 下长按按键进入 UF2 升级模式（全部 RGB 灯红色闪烁，电脑出现 `CHERRYUF2` 虚拟 U 盘），将对应版本的 `.uf2` 文件拖入该盘，等待升级完成并自动重启。详见 [配套软件](/software/)。
+在 Windows 下长按按键进入 UF2 升级模式（全部指示灯闪烁，电脑出现 `CHERRYUF2` 虚拟 U 盘），将对应版本的 `.uf2` 文件拖入该盘，等待升级完成并自动重启。详见[固件下载与升级](/software/#固件更新)。
+
+## 同时连接多台设备时，如何区分它们？
+
+从 v1.0.9 起，可在支持显示 USB 序列号的上位机中按序列号选择设备。首次配置时可逐台接入，记录每台设备的序列号和对应的工位。Linux 下的 can0、can1 等编号可能随接入顺序改变。
+
+## 如何开启 CAN FD 多帧合包？
+
+升级到 v1.0.9 并切换到 gs_usb 单接口模式后，设备端无需额外设置。你可以使用已支持合包的上位机（如 HScanT MCP v0.2.0 及以上的 `send_frames`），也可以参考[自研上位机接入指南](/software/USB_batch_guide/)，通过 WinUSB 或 libusb 查询设备能力并自行组包发送。原生 SocketCAN 仍按单帧发送。
 
 ## 如何设置 120Ω 终端电阻？
 
@@ -52,7 +60,7 @@ SLCAN 模式下设备枚举为 4 个虚拟串口（Windows 为 COMx，Linux 为 
 
 ## 可以用 AI 助手 / MCP 控制 HScanT 吗？
 
-可以。HScanT 提供本地 MCP 服务（stdio），支持 MCP 的 AI 助手或客户端可以自动识别设备当前 USB 模式并选择后端，完成设备枚举、通道开关、经典 CAN / CAN FD 收发、统计查询和 120Ω 终端电阻控制。发送帧功能默认关闭，需要在启动 MCP 服务时显式开启；当前固件不支持通过 MCP 远程切换协议模式，切换模式仍需双击按键。完整使用说明见 [MCP 服务使用指南](/software/MCP_usage_guide/README.md)，源码见独立仓库 [RCSN/HSCanT-mcp](https://github.com/RCSN/HSCanT-mcp)。
+可以。HScanT 提供本地 MCP 服务（stdio），支持 MCP 的 AI 助手或客户端可以自动识别设备当前 USB 模式并选择后端，完成设备枚举、通道开关、经典 CAN / CAN FD 收发、统计查询和 120Ω 终端电阻控制。发送帧功能默认关闭，需要在启动 MCP 服务时显式开启；v0.2.0 起还提供 `get_capabilities` 与 `send_frames`，在 gs_usb 单接口模式 + v1.0.9 固件下可合并发送 CAN FD BRS 报文。当前固件不支持通过 MCP 远程切换协议模式，切换模式仍需双击按键。完整使用说明见 [MCP 服务使用指南](/software/MCP_usage_guide/README.md)，源码见独立仓库 [RCSN/HSCanT-mcp](https://github.com/RCSN/HSCanT-mcp)。
 
 ## 设备支持哪些上位机？
 
@@ -67,11 +75,11 @@ HSCanT 支持 gs_usb（candle）与 SLCAN 两种协议、三种 USB 模式：
 
 ## Windows 下为什么只看到一个 WinUSB 设备，没有 4 个 `HScanT GS canX`？
 
-说明设备当前处于 **gs_usb Linux 单接口模式**（4 路通道复用在一个 USB 接口上）。双击按键切换到 gs_usb 4 路 WinUSB 模式（启动自检闪黄色）即可在 Windows 下看到 4 个 `HScanT GS can0` ~ `HScanT GS can3` 设备。
+说明设备当前处于 **gs_usb Linux 单接口模式**（4 路通道复用在一个 USB 接口上）。双击按键切换到 gs_usb 4 路 WinUSB 模式即可在 Windows 下看到 4 个 `HScanT GS can0` ~ `HScanT GS can3` 设备。
 
 ## 一台电脑能同时连接多台 HScanT 吗？
 
-可以。每台设备在 gs_usb 4 路 WinUSB 模式下会枚举独立的 4 个 WinUSB 设备（`HScanT GS can0` ~ `HScanT GS can3`）；在 Linux 单接口模式下由驱动创建对应的 SocketCAN 接口（多台设备时编号顺延）；SLCAN 模式会占用 4 个串口。同时连接多台设备时，请在上位机中按 USB 端口位置或设备实例区分对应设备。
+可以。每台设备在 gs_usb 4 路 WinUSB 模式下会枚举独立的 4 个 WinUSB 设备（`HScanT GS can0` ~ `HScanT GS can3`）；在 Linux 单接口模式下由驱动创建对应的 SocketCAN 接口（多台设备时编号顺延）；SLCAN 模式会占用 4 个串口。同时连接多台设备时，v1.0.9 起可通过 USB 序列号区分设备；旧版固件或上位机仍可结合 USB 端口位置区分。
 
 ## 如何查看固件版本？
 
